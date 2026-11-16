@@ -25,7 +25,7 @@ Título de la memoria: *Ceguera Volumétrica en Navegación Autónoma de Drones 
 
 **Qué construyó:**
 - Movilidad adaptativa inspirada en See, Point, Fly (Hu et al., 2025): el VLM señala puntos en la imagen y la capa de control los convierte en movimiento, en lugar de elegir comandos discretos.
-- Capa de seguridad (SafetyEnvelope) que intercepta las órdenes cuando el dron está a punto de colisionar, sobre todo en pasos estrechos.
+- Capa de seguridad (SafetyEnvelope) basada en el sensor de visión del dron (la cámara): detecta bordes verticales de paredes y marcos con un filtro Sobel e intercepta las órdenes antes de un choque, sobre todo en pasos estrechos. No usa sensores de distancia: no describirla así.
 - Sistema de misiones con metas explícitas y un medidor de progreso.
 - Inyección constante de contexto para que el modelo no pierda el objetivo.
 - Batería de pruebas: 9 escenarios × 5 repeticiones × 2 sistemas = 90 ejecuciones, con el mismo VLM en ambos.

@@ -179,14 +179,14 @@
       "highlights": {
         "es": [
           "Movilidad adaptativa inspirada en See, Point, Fly: el VLM señala puntos en la imagen y la capa de control los convierte en movimiento.",
-          "Capa de seguridad que intercepta las órdenes cuando el dron está a punto de colisionar, sobre todo en pasos estrechos.",
+          "Capa de seguridad basada en el sensor de visión del dron (su cámara): detecta paredes y marcos cercanos e intercepta las órdenes antes de un choque, sobre todo en pasos estrechos.",
           "Misiones con metas explícitas y medidor de progreso: ninguna meta falsa en las pruebas.",
           "Inyección constante de contexto para que el modelo no pierda el objetivo.",
           "Evaluación con 90 ejecuciones: 9 escenarios × 5 repeticiones × 2 sistemas, con el mismo VLM."
         ],
         "en": [
           "Adaptive mobility inspired by See, Point, Fly: the VLM points at the image and the control layer turns those points into motion.",
-          "Safety layer that intercepts commands when the drone is about to collide, especially in narrow passages.",
+          "Safety layer based on the drone's vision sensor (its camera): it detects nearby walls and door frames and intercepts commands before a collision, especially in narrow passages.",
           "Missions with explicit goals and a progress meter: no false goals in testing.",
           "Constant context injection so the model doesn't lose track of the goal.",
           "Evaluation over 90 runs: 9 scenarios × 5 repetitions × 2 systems, using the same VLM."
@@ -528,16 +528,6 @@
       "level": {
         "es": "C1 · Oxford Test of English Advanced (2026)",
         "en": "C1 · Oxford Test of English Advanced (2026)"
-      }
-    },
-    {
-      "name": {
-        "es": "Valenciano",
-        "en": "Valencian"
-      },
-      "level": {
-        "es": "C1 · Certificado oficial de la JQCV (2024)",
-        "en": "C1 · Official JQCV certificate (2024)"
       }
     }
   ],
