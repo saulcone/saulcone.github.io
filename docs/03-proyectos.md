@@ -63,9 +63,9 @@ Proyecto académico en equipo: simulador de pasarela de pago con checkout alojad
 Parte de Saúl (según sus commits): registro y login con contraseñas hasheadas, gestión de claves de API y validación en el backend; autenticación con Pinia y vistas de soporte en el frontend. No presentarlo como proyecto individual.
 Repos: https://github.com/fabgs/tpv-backend y https://github.com/fabgs/tpv-frontend · Demo: https://tpv-frontend.vercel.app/
 
-## 3. Habit Tracker (en desarrollo)
-Java 21 · Spring Boot 4.1 · PostgreSQL 16 · Flyway · JUnit 5 · Mockito · Docker Compose.
-Proyecto personal de aprendizaje: backend para definir hábitos y registrar el progreso día a día, calculando cada día según la zona horaria del usuario.
+## 3. Habit Tracker
+Java 21 · Spring Boot 4.1 · PostgreSQL 16 · Flyway · JUnit 5 · Mockito · OpenAPI · Docker Compose · GitHub Actions.
+Proyecto personal de aprendizaje, terminado: backend para definir hábitos y registrar el progreso día a día, calculando cada día según la zona horaria del usuario. API REST de 5 endpoints con OpenAPI/Swagger, tests en cada capa (`@DataJpaTest`, Mockito, `@WebMvcTest`), CI con GitHub Actions y un frontend básico en HTML y JavaScript. La imagen de la web va recortada sin el email.
 Entidades: User, Habit, HabitLog. Repo: https://github.com/saulcone/habit-tracker
 
 ## 4. Sistema de gestión de inventario

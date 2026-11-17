@@ -324,14 +324,20 @@
     {
       "id": "habit-tracker",
       "featured": false,
-      "status": "in_progress",
       "title": {
         "es": "Habit Tracker",
         "en": "Habit Tracker"
       },
       "type": {
-        "es": "Proyecto personal (en desarrollo)",
-        "en": "Personal project (in progress)"
+        "es": "Proyecto personal",
+        "en": "Personal project"
+      },
+      "image": {
+        "src": "/img/proyecto-habit-tracker.webp",
+        "alt": {
+          "es": "Frontend de muestra del Habit Tracker: formulario para crear hábitos, un hábito marcado como hecho hoy y la consulta de registros por fechas.",
+          "en": "Habit Tracker demo front end: a form to create habits, a habit marked as done today and a date-range log lookup."
+        }
       },
       "stack": [
         "Java 21",
@@ -340,11 +346,13 @@
         "Flyway",
         "JUnit 5",
         "Mockito",
-        "Docker Compose"
+        "OpenAPI",
+        "Docker Compose",
+        "GitHub Actions"
       ],
       "summary": {
-        "es": "Backend para definir hábitos y registrar el progreso día a día, calculando cada día según la zona horaria del usuario. Lo construyo capa a capa para aprender Spring Boot.",
-        "en": "Backend for defining habits and logging progress day by day, computing each day in the user's time zone. I'm building it layer by layer to learn Spring Boot."
+        "es": "Backend para registrar hábitos día a día, calculando cada día según la zona horaria del usuario. API REST de 5 endpoints documentada con OpenAPI, tests en cada capa (repositorio, servicio y controlador), CI con GitHub Actions y un frontend básico de muestra.",
+        "en": "Backend for logging habits day by day, computing each day in the user's time zone. A 5-endpoint REST API documented with OpenAPI, tests for every layer (repository, service and controller), CI with GitHub Actions and a basic demo front end."
       },
       "links": {
         "repo": "https://github.com/saulcone/habit-tracker"
@@ -476,10 +484,11 @@
             "en": "Integration testing"
           }
         ],
-        "projects": [],
-        "learning": [
+        "projects": [
+          "JUnit 5",
           "Mockito"
-        ]
+        ],
+        "learning": []
       },
       {
         "name": {

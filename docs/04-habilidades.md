@@ -9,7 +9,7 @@ Mostrar agrupado por categoría. Diferenciar visualmente (por ejemplo, con una l
 | Frontend | — | React, Vue | — |
 | Datos | PostgreSQL, ClickHouse | MySQL | — |
 | IA | Google ADK, integración de LLMs, sistemas multiagente, prompt engineering | VLMs, Ollama (TFG) | — |
-| Calidad | Pytest, pruebas de integración | — | Mockito |
+| Calidad | Pytest, pruebas de integración | JUnit 5, Mockito (Habit Tracker) | — |
 | Herramientas / DevOps | Git, GitLab CI/CD, Poetry | Docker | — |
 | Metodología | Agile (Scrum/Kanban) | — | — |
 
