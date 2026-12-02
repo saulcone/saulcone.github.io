@@ -13,6 +13,8 @@ const linksOf = ({ links }) =>
     { href: links.repo, label: links.frontend ? text.backend : text.repo, icon: "github" },
     { href: links.frontend, label: text.frontend, icon: "github" },
     { href: links.demo, label: text.demo, icon: "external" },
+    { href: links.video_guest, label: text.videoGuest, icon: "external" },
+    { href: links.video_staff, label: text.videoStaff, icon: "external" },
   ].filter((link) => link.href);
 ---
 
@@ -56,6 +58,9 @@ const linksOf = ({ links }) =>
               <p>{localized(project.summary, lang)}</p>
               {project.contribution && (
                 <p class="project__part">{localized(project.contribution, lang)}</p>
+              )}
+              {project.demo_hint && (
+                <p class="project__hint">{localized(project.demo_hint, lang)}</p>
               )}
               <ul class="chips" aria-label="Stack">
                 {project.stack.map((item) => (

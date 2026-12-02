@@ -6,16 +6,17 @@ Mostrar agrupado por categoría. Diferenciar visualmente (por ejemplo, con una l
 |---|---|---|---|
 | Lenguajes | Python, SQL | Java, C++, TypeScript | — |
 | Backend | Django, Django Ninja, APIs REST | Spring Boot, FastAPI, Flask | Jakarta |
-| Frontend | — | React, Vue | — |
+| Frontend | — | React, Vue, accesibilidad web (WCAG 2.2; MiSiX) | — |
 | Datos | PostgreSQL, ClickHouse | MySQL | — |
 | IA | Google ADK, integración de LLMs, sistemas multiagente, prompt engineering | VLMs, Ollama (TFG) | — |
 | Calidad | Pytest, pruebas de integración | JUnit 5, Mockito (Habit Tracker) | — |
-| Herramientas / DevOps | Git, GitLab CI/CD, Poetry | Docker | — |
+| Herramientas / DevOps | Git, GitLab CI/CD, Poetry | Docker, GitHub Actions (MiSiX, Habit Tracker, portfolio) | — |
 | Metodología | Agile (Scrum/Kanban) | — | — |
 
 Notas:
 - **Docker:** confirmar con Saúl si lo usó en las prácticas; si es así, moverlo a "trabajo real".
-- React y TypeScript solo en proyectos (sistema de inventario), nunca en trabajo real.
+- React y TypeScript solo en proyectos (sistema de inventario, MiSiX), nunca en trabajo real.
+- Accesibilidad: revisión contra WCAG 2.2 AA y pruebas con VoiceOver y TalkBack en MiSiX (hackathon). Es experiencia de proyecto, no de trabajo real.
 - No añadir AWS, PySpark, Databricks, Kubernetes ni Node.js: no los ha usado.
 
 ## Idiomas

@@ -47,10 +47,16 @@ if (checkExternal) {
   const urls = [...external].filter(
     (url) => !url.startsWith(ownSite) && !skipHosts.includes(new URL(url).host),
   );
+  // YouTube's own pages send headers too large for Node's fetch; its oEmbed
+  // endpoint answers 200 only for a video that exists.
+  const probe = (url) =>
+    ["youtu.be", "www.youtube.com"].includes(new URL(url).host)
+      ? `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`
+      : url;
   await Promise.all(
     urls.map(async (url) => {
       try {
-        const response = await fetch(url, { redirect: "follow" });
+        const response = await fetch(probe(url), { redirect: "follow" });
         if (!response.ok) problems.push(`${url}: HTTP ${response.status}`);
       } catch (error) {
         problems.push(`${url}: ${error.message}`);

@@ -45,6 +45,7 @@ const schema = z.object({
       featured: z.boolean(),
       image: z.object({ src: z.string().startsWith("/"), alt: bilingual }).optional(),
       contribution: bilingual.optional(),
+      demo_hint: bilingual.optional(),
       title: bilingual,
       type: bilingual,
       stack: z.array(label).min(1),

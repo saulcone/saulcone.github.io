@@ -72,6 +72,8 @@
     "backend": "Backend",
     "frontend": "Frontend",
     "demo": "Demo",
+    "videoGuest": "Guest video",
+    "videoStaff": "Housekeeping video",
     "inProgress": "In progress"
   },
   "skills": {

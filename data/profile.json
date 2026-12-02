@@ -109,6 +109,56 @@
   ],
   "projects": [
     {
+      "id": "misix",
+      "featured": false,
+      "title": {
+        "es": "MiSiX",
+        "en": "MiSiX"
+      },
+      "type": {
+        "es": "Hackathon de tecnologías accesibles · Equipo de 4",
+        "en": "Accessible tech hackathon · Team of 4"
+      },
+      "period": "2026-11",
+      "image": {
+        "src": "/img/proyecto-misix.webp",
+        "alt": {
+          "es": "Dos pantallas de la demo en el móvil: el huésped elige si usa VoiceOver o TalkBack, y el personal de limpieza ve la ficha de la habitación 214 con sus objetos importantes por zona.",
+          "en": "Two demo screens on a phone: the guest chooses whether they use VoiceOver or TalkBack, and housekeeping sees the sheet for room 214 with its important items by zone."
+        }
+      },
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite (PWA)",
+        "Python",
+        "FastAPI",
+        "YOLO",
+        "ONNX Runtime Web",
+        "Vitest",
+        "pytest",
+        "axe"
+      ],
+      "summary": {
+        "es": "Una web instalable para hoteles que ayuda a las personas ciegas o con baja visión a encontrar sus cosas donde las dejaron después de cada limpieza. El personal hace una foto por zona, una IA que funciona en el propio móvil detecta qué se ha movido y la app no deja cerrar la habitación hasta que todo vuelve a su sitio. Revisada contra WCAG 2.2 AA.",
+        "en": "An installable web app for hotels that helps blind and low-vision guests find their things where they left them after every cleaning. Staff take one photo per zone, an AI model running on the phone itself spots what has moved, and the app won't let them close the room until everything is back in place. Reviewed against WCAG 2.2 AA."
+      },
+      "contribution": {
+        "es": "Mi parte: los avisos que oye el huésped, la captura de entrada del personal, el recorrido guiado por voz, el perfil desde casa, las correcciones para VoiceOver y TalkBack, y la CI.",
+        "en": "My part: the messages the guest hears, the photo capture staff do before cleaning, the voice-guided room tour, the profile set up from home, the VoiceOver and TalkBack fixes, and the CI."
+      },
+      "demo_hint": {
+        "es": "Para probar la demo: entra como Huésped con el código 214001 o como Limpieza con la habitación 214.",
+        "en": "To try the demo (in Spanish): sign in as Huésped (guest) with code 214001, or as Limpieza (housekeeping) with room 214."
+      },
+      "links": {
+        "repo": "https://github.com/mrJavier81/HTAI26-Turismo-G15",
+        "demo": "https://misitio-web.onrender.com/",
+        "video_guest": "https://youtu.be/8eT3MVxE9QU",
+        "video_staff": "https://youtu.be/fv1aB3i7NhA"
+      }
+    },
+    {
       "id": "tpv",
       "featured": false,
       "title": {
@@ -431,7 +481,11 @@
         "work": [],
         "projects": [
           "React",
-          "Vue"
+          "Vue",
+          {
+            "es": "Accesibilidad web (WCAG 2.2)",
+            "en": "Web accessibility (WCAG 2.2)"
+          }
         ],
         "learning": []
       },
@@ -501,7 +555,8 @@
           "Poetry"
         ],
         "projects": [
-          "Docker"
+          "Docker",
+          "GitHub Actions"
         ],
         "learning": []
       },
