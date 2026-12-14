@@ -46,6 +46,8 @@ Enlaces para poner en una candidatura: `saulcone.github.io/ai/` o `saulcone.gith
 1. Copia los PDF a `public/cv/SaulConejo_CV_ES.pdf` y `public/cv/SaulConejo_CV_EN.pdf`.
 2. En `data/profile.json`, pon `cv_files` a `/cv/SaulConejo_CV_ES.pdf` y `/cv/SaulConejo_CV_EN.pdf`.
 
-Los CV por perfil (`SaulConejo_CV_AI_Engineer_*.pdf` y `SaulConejo_CV_Backend_*.pdf`) van en la misma carpeta y se enlazan desde `cv_files` de cada perfil. Los de la web se compilan sin el teléfono: se quita la línea `\href{tel:...}` del `.tex` en una copia, sin tocar el original.
+Los CV por perfil (`SaulConejo_CV_AI_Engineer_*.pdf` y `SaulConejo_CV_Backend_*.pdf`) van en la misma carpeta y se enlazan desde `cv_files` de cada perfil. Los de la web se compilan sin el teléfono: se quita el enlace `\href{tel:...}` del `.tex` en una copia, sin tocar el original.
+
+Los seis PDF se regeneran de una vez con `python herramientas/publicar_cvs_portfolio.py`, desde la carpeta que contiene `cvs_tex/` y `portfolio/`. El script quita el teléfono, compila, comprueba que cada PDF tiene una página y lo copia aquí. Después basta con hacer commit y push a `main`.
 
 Los PDF públicos no deben incluir teléfono ni dirección.
