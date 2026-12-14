@@ -13,6 +13,15 @@ export const plainName = profile.name.normalize("NFD").replace(/\p{Diacritic}/gu
 
 export const homePath = (lang) => (lang === "en" ? "/en/" : "/");
 
+/** Each profile has the same slug in both languages: /ai/ and /en/ai/. */
+export const profilePath = (id, lang) => `${homePath(lang)}${id}/`;
+
+export const getProfile = (id) => profile.profiles.find((item) => item.id === id);
+
+/** Fills {name} and similar placeholders in an interface string. */
+export const fill = (template, values) =>
+  template.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
 /** Returns a plain string, or the entry for `lang` in a bilingual object. */
 export const localized = (value, lang) => (typeof value === "string" ? value : value[lang]);
 

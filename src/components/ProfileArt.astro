@@ -1,0 +1,213 @@
+---
+// Decorative drawing for each profile, in the site's palette. The text next to it says the same.
+import { getText } from "../lib/content.js";
+
+const { lang, id } = Astro.props;
+const labels = getText(lang).profiles[id].art;
+const arrow = `profile-arrow-${id}`;
+const font = "Inter Variable, system-ui, sans-serif";
+const mono = "JetBrains Mono, ui-monospace, monospace";
+
+// AI: a model in the middle, connected to agents, tools and a vision model.
+const hub = { x: 240, y: 135 };
+const nodes = [
+  { x: 92, y: 62 },
+  { x: 388, y: 62 },
+  { x: 92, y: 208 },
+  { x: 388, y: 208 },
+];
+const dots = [
+  [40, 135],
+  [160, 28],
+  [320, 28],
+  [440, 135],
+  [160, 244],
+  [320, 244],
+];
+---
+
+<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id={`grid-${id}`} width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" style="fill: var(--line)"></circle>
+    </pattern>
+    <marker
+      id={arrow}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 10 5 0 10z" style="fill: var(--accent)"></path>
+    </marker>
+  </defs>
+  <rect width="480" height="270" fill={`url(#grid-${id})`}></rect>
+
+  {id === "ai" ? (
+    <g>
+      <g stroke-width="2" style="stroke: var(--accent)">
+        {nodes.map((node) => (
+          <line x1={hub.x} y1={hub.y} x2={node.x} y2={node.y} />
+        ))}
+      </g>
+      <g stroke-width="1.5" stroke-dasharray="3 5" style="stroke: var(--line)">
+        {dots.map(([x, y]) => (
+          <line x1={hub.x} y1={hub.y} x2={x} y2={y} />
+        ))}
+      </g>
+      {dots.map(([x, y]) => (
+        <circle cx={x} cy={y} r="5" style="fill: var(--surface); stroke: var(--accent)" />
+      ))}
+      {nodes.map((node) => (
+        <circle
+          cx={(hub.x + node.x) / 2}
+          cy={(hub.y + node.y) / 2}
+          r="4.5"
+          style="fill: var(--accent)"
+        />
+      ))}
+      <circle
+        cx={hub.x}
+        cy={hub.y}
+        r="56"
+        fill="none"
+        stroke-width="2"
+        stroke-dasharray="6 6"
+        style="stroke: var(--accent)"
+      ></circle>
+      <circle cx={hub.x} cy={hub.y} r="42" style="fill: var(--accent)"></circle>
+      <text
+        x={hub.x}
+        y={hub.y + 8}
+        text-anchor="middle"
+        font-size="24"
+        font-weight="700"
+        font-family={font}
+        style="fill: var(--on-accent)"
+      >
+        LLM
+      </text>
+      {nodes.map((node, index) => (
+        <g>
+          <rect
+            x={node.x - 60}
+            y={node.y - 22}
+            width="120"
+            height="44"
+            rx="8"
+            stroke-width="2"
+            style="fill: var(--surface); stroke: var(--accent)"
+          />
+          <text
+            x={node.x}
+            y={node.y + 6}
+            text-anchor="middle"
+            font-size="17"
+            font-weight="650"
+            font-family={font}
+            style="fill: var(--accent-strong)"
+          >
+            {labels[index]}
+          </text>
+        </g>
+      ))}
+    </g>
+  ) : (
+    <g>
+      <text
+        x="240"
+        y="44"
+        text-anchor="middle"
+        font-size="15"
+        font-family={mono}
+        style="fill: var(--muted)"
+      >
+        REST · SQL · Tests · CI/CD
+      </text>
+      <g fill="none" stroke-width="2" style="stroke: var(--accent)">
+        <line
+          x1="144"
+          y1="128"
+          x2="190"
+          y2="128"
+          marker-start={`url(#${arrow})`}
+          marker-end={`url(#${arrow})`}
+        ></line>
+        <line
+          x1="290"
+          y1="128"
+          x2="336"
+          y2="128"
+          marker-start={`url(#${arrow})`}
+          marker-end={`url(#${arrow})`}
+        ></line>
+      </g>
+      {[90, 240, 390].map((x) => (
+        <rect
+          x={x - 50}
+          y="83"
+          width="100"
+          height="90"
+          rx="10"
+          stroke-width="2"
+          style="fill: var(--surface); stroke: var(--accent)"
+        />
+      ))}
+      <g
+        fill="none"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        style="stroke: var(--accent)"
+      >
+        <!-- Client: a laptop -->
+        <rect x="64" y="104" width="52" height="34" rx="3"></rect>
+        <path d="M56 146 H124 L119 153 H61 Z"></path>
+        <!-- API: a server rack -->
+        <rect x="212" y="100" width="56" height="16" rx="3"></rect>
+        <rect x="212" y="120" width="56" height="16" rx="3"></rect>
+        <rect x="212" y="140" width="56" height="16" rx="3"></rect>
+        <line x1="236" y1="108" x2="258" y2="108"></line>
+        <line x1="236" y1="128" x2="258" y2="128"></line>
+        <line x1="236" y1="148" x2="258" y2="148"></line>
+        <!-- Database: a cylinder -->
+        <ellipse cx="390" cy="104" rx="26" ry="8"></ellipse>
+        <path d="M364 104 V150 A26 8 0 0 0 416 150 V104"></path>
+        <path d="M364 120 A26 8 0 0 0 416 120"></path>
+        <path d="M364 135 A26 8 0 0 0 416 135"></path>
+      </g>
+      <text
+        x="90"
+        y="126"
+        text-anchor="middle"
+        font-size="14"
+        font-weight="700"
+        font-family={mono}
+        style="fill: var(--accent-strong)"
+      >
+        {"</>"}
+      </text>
+      <g style="fill: var(--accent)">
+        <circle cx="222" cy="108" r="2.5"></circle>
+        <circle cx="222" cy="128" r="2.5"></circle>
+        <circle cx="222" cy="148" r="2.5"></circle>
+      </g>
+      {[90, 240, 390].map((x, index) => (
+        <text
+          x={x}
+          y="204"
+          text-anchor="middle"
+          font-size="15"
+          font-weight="650"
+          letter-spacing="0.06em"
+          font-family={mono}
+          style="fill: var(--ink)"
+        >
+          {labels[index].toUpperCase()}
+        </text>
+      ))}
+    </g>
+  )}
+</svg>

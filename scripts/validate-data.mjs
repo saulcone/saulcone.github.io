@@ -24,6 +24,19 @@ const schema = z.object({
     phone_public: z.literal(false),
   }),
   cv_files: bilingual,
+  profiles: z
+    .array(
+      z.object({
+        id: z.enum(["ai", "backend"]),
+        role: bilingual,
+        cv_files: bilingual,
+        focus: z.array(label).min(1),
+        featured: z.boolean(),
+        experience: z.array(z.string()),
+        projects: z.array(z.string()).min(1),
+      }),
+    )
+    .length(2),
   education: z.array(
     z.object({ institution: z.string(), degree: bilingual, start: month, end: month }),
   ),
@@ -79,6 +92,25 @@ if (profile.projects.filter((project) => project.featured).length !== 1) {
 
 if (profile.photo && !existsSync(new URL(`../public${profile.photo}`, import.meta.url))) {
   errors.push(`photo: missing file ${profile.photo}`);
+}
+
+const projectIds = new Set(profile.projects.map((project) => project.id));
+const companies = new Set(profile.experience.map((job) => job.company));
+for (const item of profile.profiles ?? []) {
+  for (const id of item.projects) {
+    if (!projectIds.has(id)) errors.push(`profiles.${item.id}: unknown project ${id}`);
+  }
+  for (const name of item.experience) {
+    if (!companies.has(name)) errors.push(`profiles.${item.id}: unknown company ${name}`);
+  }
+  for (const file of Object.values(item.cv_files)) {
+    if (!existsSync(new URL(`../public${file}`, import.meta.url))) {
+      errors.push(`profiles.${item.id}: missing CV ${file}`);
+    }
+  }
+}
+if ((profile.profiles ?? []).filter((item) => item.featured).length !== 1) {
+  errors.push("profiles: exactly one profile must show the featured project");
 }
 
 for (const project of profile.projects) {

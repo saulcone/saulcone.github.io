@@ -3,7 +3,8 @@ import CvLink from "./CvLink.astro";
 import Icon from "./Icon.astro";
 import { encodeEntities, getText, localized, profile } from "../lib/content.js";
 
-const { lang } = Astro.props;
+// On a profile page, `variant` makes the CV button download that profile's CV.
+const { lang, variant } = Astro.props;
 const text = getText(lang);
 const email = profile.contact.email;
 const mailHref = encodeEntities(`mailto:${email}`);
@@ -27,7 +28,7 @@ const mailHref = encodeEntities(`mailto:${email}`);
         <Icon name="github" />
         {text.hero.github}
       </a>
-      <CvLink lang={lang} />
+      <CvLink lang={lang} variant={variant} />
     </div>
     <p class="contact__note">{localized(profile.availability, lang)}</p>
   </div>

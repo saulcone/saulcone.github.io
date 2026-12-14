@@ -1,18 +1,22 @@
 ---
 import { formatRange, getText, localized, profile } from "../lib/content.js";
 
-const { lang } = Astro.props;
+// `companies` picks the jobs and their order; without it, every job is shown.
+const { lang, companies, title, lead } = Astro.props;
 const text = getText(lang).experience;
+const jobs = companies
+  ? companies.map((name) => profile.experience.find((job) => job.company === name))
+  : profile.experience;
 ---
 
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
     <div class="section__head">
-      <h2 id="experience-title">{text.title}</h2>
-      <p class="section__lead">{text.lead}</p>
+      <h2 id="experience-title">{title ?? text.title}</h2>
+      <p class="section__lead">{lead ?? text.lead}</p>
     </div>
     <ol class="timeline">
-      {profile.experience.map((job) => (
+      {jobs.map((job) => (
         <li class="timeline__item">
           <p class="timeline__meta mono">
             {formatRange(job.start, job.end, lang)}

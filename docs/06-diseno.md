@@ -5,7 +5,7 @@ Profesional, limpio y técnico, con personalidad pero sin distraer. Debe parecer
 
 ## Estructura (una sola página + detalle de proyecto)
 1. **Hero:** nombre, rol, frase, estado de disponibilidad y tres botones.
-2. **Proyectos:** carrusel con los proyectos de `data/profile.json`, menos el TFG: foto, chips de stack y enlaces.
+2. **Proyectos:** dos tarjetas grandes, una por perfil (Ingeniería de IA y Ingeniería Backend), con un dibujo SVG en la paleta de la web. Cada una lleva a su página (`/ai/`, `/backend/`), con miga de pan, CV del perfil, experiencia relacionada, proyectos en rejilla y botones para volver al inicio o pasar al otro perfil.
 3. **TFG:** apartado propio con vídeo, foto, bucle See → Point → Fly, resultados y limitaciones.
 4. **Experiencia:** línea temporal sencilla (NAX, Beply).
 5. **Habilidades:** agrupadas por categoría con la distinción "trabajo real" / "proyectos" / "aprendiendo".

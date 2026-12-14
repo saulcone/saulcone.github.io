@@ -1,0 +1,36 @@
+---
+// The home page's project section: one card per profile, each opening its own page.
+// The cards carry the ids "ai" and "backend", so /#ai and /#backend land on them.
+import Icon from "./Icon.astro";
+import ProfileArt from "./ProfileArt.astro";
+import { getText, profile, profilePath } from "../lib/content.js";
+
+const { lang } = Astro.props;
+const text = getText(lang).profiles;
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="projects-title">{text.title}</h2>
+      <p class="section__lead">{text.lead}</p>
+    </div>
+    <ul class="profile-cards">
+      {profile.profiles.map(({ id }) => (
+        <li class="profile-card" id={id}>
+          <div class="profile-card__media">
+            <ProfileArt lang={lang} id={id} />
+          </div>
+          <div class="profile-card__body">
+            <h3>{text[id].name}</h3>
+            <p>{text[id].summary}</p>
+            <a class="btn btn--primary profile-card__link" href={profilePath(id, lang)}>
+              {text[id].cta}
+              <Icon name="chevronRight" />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -2,9 +2,15 @@
 import Icon from "./Icon.astro";
 import { getText, isPending, profile } from "../lib/content.js";
 
-const { lang, primary = false } = Astro.props;
-const file = profile.cv_files[lang];
+// Without `variant` it links the general CV; with "ai" or "backend", that profile's CV.
+const { lang, primary = false, variant, label } = Astro.props;
+const source = variant ? profile.profiles.find((item) => item.id === variant) : profile;
+const file = source.cv_files[lang];
 const text = getText(lang);
+const track = variant ? `descarga-cv-${variant}-${lang}` : `descarga-cv-${lang}`;
+const trackTitle = variant
+  ? `Descarga del CV ${variant} (${lang.toUpperCase()})`
+  : `Descarga del CV (${lang.toUpperCase()})`;
 ---
 
 {isPending(file) ? (
@@ -14,10 +20,10 @@ const text = getText(lang);
     class:list={["btn", { "btn--primary": primary }]}
     href={file}
     download
-    data-goatcounter-click={`descarga-cv-${lang}`}
-    data-goatcounter-title={`Descarga del CV (${lang.toUpperCase()})`}
+    data-goatcounter-click={track}
+    data-goatcounter-title={trackTitle}
   >
     <Icon name="download" />
-    {text.hero.cv}
+    {label ?? text.hero.cv}
   </a>
 )}

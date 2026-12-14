@@ -2,7 +2,10 @@
 import Icon from "./Icon.astro";
 import { getText, homePath, profile } from "../lib/content.js";
 
-const { lang } = Astro.props;
+// `paths` gives this page in each language; on another page than home, the section links point home.
+const { lang, paths = { es: homePath("es"), en: homePath("en") } } = Astro.props;
+const isHome = paths[lang] === homePath(lang);
+const sectionHref = (id) => (isHome ? `#${id}` : `${homePath(lang)}#${id}`);
 const text = getText(lang);
 // Each language is named in itself, so a visitor recognises their own.
 const languages = [
@@ -25,7 +28,7 @@ const links = ["projects", "featured", "experience", "skills", "education", "abo
       <ul>
         {links.map((id) => (
           <li>
-            <a href={`#${id}`}>{text.nav[id]}</a>
+            <a href={sectionHref(id)}>{text.nav[id]}</a>
           </li>
         ))}
       </ul>
@@ -40,7 +43,7 @@ const links = ["projects", "featured", "experience", "skills", "education", "abo
         {languages.map((item) => (
           <li>
             <a
-              href={homePath(item.code)}
+              href={paths[item.code]}
               hreflang={item.code}
               lang={item.code}
               aria-current={item.code === lang ? "page" : undefined}

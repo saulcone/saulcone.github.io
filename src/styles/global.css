@@ -707,67 +707,175 @@ a:hover {
   }
 }
 
-/* Project cards */
-.carousel__track {
-  --per-view: 1.12;
-  --slide-gap: 1rem;
+/* Profile cards on the home page, and each profile's page */
+.profile-cards {
+  display: grid;
+  gap: 1rem;
+}
 
+@media (min-width: 760px) {
+  .profile-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.profile-card {
   position: relative;
   display: flex;
-  gap: var(--slide-gap);
-  margin-inline: -0.4rem;
-  padding: 0.4rem 0.4rem 1rem;
-  overflow-x: auto;
-  scroll-padding-inline: 0.4rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--line) transparent;
-  scrollbar-width: thin;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
 }
 
-.carousel__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.4rem;
+.profile-card__media,
+.profile-hero__art {
+  background: var(--accent-soft);
 }
 
-.carousel__bar[hidden] {
-  display: none;
+.profile-card__media {
+  border-bottom: 1px solid var(--line);
 }
 
-.carousel__bar p {
+.profile-card__media svg,
+.profile-hero__art svg {
+  width: 100%;
+  height: auto;
+}
+
+.profile-card__body {
+  display: grid;
+  flex: 1;
+  gap: 0.6rem;
+  align-content: start;
+  padding: clamp(0.9rem, 2.5vw, 1.25rem) clamp(0.9rem, 2.5vw, 1.4rem) clamp(1rem, 3vw, 1.5rem);
+}
+
+.profile-card h3 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.profile-card p {
   color: var(--muted);
 }
 
-.carousel__buttons {
-  display: flex;
-  gap: 0.5rem;
+.profile-card__link {
+  justify-self: start;
+  margin-top: 0.4rem;
 }
 
-.carousel__buttons .btn[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: default;
+/* The whole card opens the profile, not only its button. */
+.profile-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.profile-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.profile-hero h1 {
+  margin-top: 0.9rem;
+}
+
+.profile-hero .chips {
+  margin-bottom: 1.6rem;
+}
+
+.profile-hero .hero__line {
+  margin-block: 1rem 1.2rem;
+}
+
+.profile-hero__art {
+  display: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+@media (min-width: 900px) {
+  .profile-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .profile-hero__art {
+    display: block;
+  }
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--line);
+}
+
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding-top: var(--gap);
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  gap: 1rem;
 }
 
 @media (min-width: 680px) {
-  .carousel__track {
-    --per-view: 2;
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1000px) {
-  .carousel__track {
-    --per-view: 3;
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A profile with a single project shows it as one wide card, image beside the text. */
+@media (min-width: 760px) {
+  .project-grid:has(> .project:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project:only-child {
+    flex-direction: row;
+  }
+
+  .project:only-child .project__media {
+    display: flex;
+    flex: 0 0 45%;
+    align-items: center;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
   }
 }
 
 .project {
   display: flex;
-  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--slide-gap)) / var(--per-view));
   flex-direction: column;
   overflow: hidden;
-  scroll-snap-align: start;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-2);
@@ -974,6 +1082,8 @@ a:hover {
 
 /* Hover */
 .box:hover,
+.profile-card:hover,
+.profile-card:focus-within,
 .project:hover,
 .project:focus-within,
 .skill-group:hover,
@@ -1003,6 +1113,7 @@ a:hover {
   .lang-menu summary,
   .lang-menu__list a,
   .loop,
+  .profile-card,
   .project,
   .project__media img,
   .site-nav a,
@@ -1023,6 +1134,7 @@ a:hover {
     }
 
     .box:hover,
+    .profile-card:hover,
     .project:hover,
     .skill-group:hover,
     .timeline__item:hover,

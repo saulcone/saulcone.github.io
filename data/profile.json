@@ -23,6 +23,65 @@
     "es": "/cv/SaulConejo_CV_ES.pdf",
     "en": "/cv/SaulConejo_CV_EN.pdf"
   },
+  "profiles": [
+    {
+      "id": "ai",
+      "role": {
+        "es": "Ingeniero de IA / LLM Junior",
+        "en": "Junior AI / LLM Engineer"
+      },
+      "cv_files": {
+        "es": "/cv/SaulConejo_CV_AI_Engineer_ES.pdf",
+        "en": "/cv/SaulConejo_CV_AI_Engineer_EN.pdf"
+      },
+      "focus": [
+        "Python",
+        "Google ADK",
+        "LLMs",
+        "VLMs (Qwen3-VL)",
+        {
+          "es": "Sistemas multiagente",
+          "en": "Multi-agent systems"
+        },
+        "Prompt engineering",
+        "Ollama",
+        "Pytest"
+      ],
+      "featured": true,
+      "experience": ["Beply"],
+      "projects": ["misix"]
+    },
+    {
+      "id": "backend",
+      "role": {
+        "es": "Ingeniero de Software Backend Junior",
+        "en": "Junior Backend Software Engineer"
+      },
+      "cv_files": {
+        "es": "/cv/SaulConejo_CV_Backend_ES.pdf",
+        "en": "/cv/SaulConejo_CV_Backend_EN.pdf"
+      },
+      "focus": [
+        "Python",
+        "Java",
+        "Django Ninja",
+        "Spring Boot",
+        "FastAPI",
+        {
+          "es": "APIs REST",
+          "en": "REST APIs"
+        },
+        "PostgreSQL",
+        "Docker",
+        "GitLab CI/CD",
+        "JUnit 5",
+        "Pytest"
+      ],
+      "featured": false,
+      "experience": ["NAX Solutions", "Beply"],
+      "projects": ["habit-tracker", "inventory-system", "tpv", "misix", "tfg-drone-vlm", "portfolio"]
+    }
+  ],
   "education": [
     {
       "institution": "Universidad de Alicante",
@@ -592,6 +651,16 @@
       "level": {
         "es": "C1 · Oxford Test of English Advanced (2026)",
         "en": "C1 · Oxford Test of English Advanced (2026)"
+      }
+    },
+    {
+      "name": {
+        "es": "Valenciano (catalán)",
+        "en": "Valencian (Catalan)"
+      },
+      "level": {
+        "es": "C1 · Certificado oficial de la JQCV (2024)",
+        "en": "C1 · Official JQCV certificate (2024)"
       }
     }
   ],

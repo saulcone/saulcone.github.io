@@ -65,16 +65,50 @@
   "projects": {
     "title": "Projects",
     "lead": "What I've built, with the key technologies in each project.",
-    "carousel": "carousel",
-    "prev": "Previous project",
-    "next": "Next project",
     "repo": "View the code",
+    "caseStudy": "See the full case study",
     "backend": "Backend",
     "frontend": "Frontend",
     "demo": "Demo",
     "videoGuest": "Guest video",
     "videoStaff": "Housekeeping video",
     "inProgress": "In progress"
+  },
+  "profiles": {
+    "title": "Projects",
+    "lead": "I've split them into two profiles. Pick one to see its projects and the related experience.",
+    "home": "Home",
+    "breadcrumb": "You are here",
+    "back": "Back to the main page",
+    "pageNav": "Profile navigation",
+    "cv": "Download the {name} CV",
+    "other": "See the {name} profile",
+    "experienceTitle": "Related experience",
+    "projectsTitle": "Projects",
+    "ai": {
+      "name": "AI Engineering",
+      "short": "AI",
+      "summary": "LLMs, agents, VLMs and AI applications.",
+      "cta": "See AI projects",
+      "lead": "What I've done with LLMs, agents and vision-language models: the multi-agent architecture behind Beply's assistant, my thesis built around a VLM, and MiSiX, a team project that detects objects with AI on the phone itself.",
+      "experienceLead": "My internship at Beply, where I designed the agent system with Google ADK.",
+      "projectsLead": "Other AI projects I've worked on.",
+      "metaTitle": "AI Engineering · Saúl Conejo Mínguez",
+      "metaDescription": "Saúl Conejo Mínguez's projects and experience with LLMs, agents and VLMs: a multi-agent architecture with Google ADK and a thesis on drone navigation with Qwen3-VL in simulation.",
+      "art": ["Agent", "Agent", "Tools", "VLM"]
+    },
+    "backend": {
+      "name": "Backend Engineering",
+      "short": "Backend",
+      "summary": "APIs, databases, architecture and testing.",
+      "cta": "See backend projects",
+      "lead": "REST APIs in Python and Java, databases and tests: my internships at NAX Solutions and Beply, and the projects where I built the backend.",
+      "experienceLead": "Two internships where I worked on production code, not exercises.",
+      "projectsLead": "What I've built, with the key technologies in each project.",
+      "metaTitle": "Backend Engineering · Saúl Conejo Mínguez",
+      "metaDescription": "Saúl Conejo Mínguez's backend projects and experience: REST APIs with Django Ninja and Spring Boot, PostgreSQL, Docker, tests with JUnit and Pytest, and CI/CD.",
+      "art": ["Client", "API", "Database"]
+    }
   },
   "skills": {
     "title": "Skills",

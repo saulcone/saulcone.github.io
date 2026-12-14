@@ -30,7 +30,7 @@ Astro con CSS propio y variables, sin Tailwind y sin TypeScript en el repo. Desp
 ```
 
 ## Internacionalización
-Español como idioma por defecto (`/`) e inglés en `/en/`. Etiquetas `hreflang` y `lang` correctas. Todos los textos de interfaz en archivos de traducción, no incrustados.
+Español como idioma por defecto (`/`) e inglés en `/en/`. Las páginas de perfil usan el mismo slug en los dos idiomas (`/ai/` y `/en/ai/`, `/backend/` y `/en/backend/`), y el selector de idioma y los `hreflang` apuntan a la misma página en el otro idioma. Etiquetas `hreflang` y `lang` correctas. Todos los textos de interfaz en archivos de traducción, no incrustados.
 
 ## SEO y metadatos
 - `title` y `description` por idioma (ver `05-contenido-web.md`).

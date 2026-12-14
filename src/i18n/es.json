@@ -65,16 +65,50 @@
   "projects": {
     "title": "Proyectos",
     "lead": "Lo que he construido, con las tecnologías clave de cada proyecto.",
-    "carousel": "carrusel",
-    "prev": "Proyecto anterior",
-    "next": "Proyecto siguiente",
     "repo": "Ver el código",
+    "caseStudy": "Ver el caso completo",
     "backend": "Backend",
     "frontend": "Frontend",
     "demo": "Demo",
     "videoGuest": "Vídeo del huésped",
     "videoStaff": "Vídeo de limpieza",
     "inProgress": "En desarrollo"
+  },
+  "profiles": {
+    "title": "Proyectos",
+    "lead": "Los he separado en dos perfiles. Elige uno para ver sus proyectos y la experiencia relacionada.",
+    "home": "Inicio",
+    "breadcrumb": "Estás en",
+    "back": "Volver a la página principal",
+    "pageNav": "Navegación entre perfiles",
+    "cv": "Descargar CV de {name}",
+    "other": "Ver perfil {name}",
+    "experienceTitle": "Experiencia relacionada",
+    "projectsTitle": "Proyectos",
+    "ai": {
+      "name": "Ingeniería de IA",
+      "short": "IA",
+      "summary": "LLMs, agentes, VLMs y aplicaciones de IA.",
+      "cta": "Ver proyectos de IA",
+      "lead": "Lo que he hecho con LLMs, agentes y modelos de visión y lenguaje: la arquitectura multiagente del asistente de Beply, mi TFG con un VLM y MiSiX, un proyecto en equipo que detecta objetos con IA en el propio móvil.",
+      "experienceLead": "Mis prácticas en Beply, donde diseñé el sistema de agentes con Google ADK.",
+      "projectsLead": "Otros proyectos con IA en los que he participado.",
+      "metaTitle": "Ingeniería de IA · Saúl Conejo Mínguez",
+      "metaDescription": "Proyectos y experiencia de Saúl Conejo Mínguez con LLMs, agentes y VLMs: arquitectura multiagente con Google ADK y un TFG de navegación de drones con Qwen3-VL en simulación.",
+      "art": ["Agente", "Agente", "Tools", "VLM"]
+    },
+    "backend": {
+      "name": "Ingeniería Backend",
+      "short": "Backend",
+      "summary": "APIs, bases de datos, arquitectura y testing.",
+      "cta": "Ver proyectos de backend",
+      "lead": "APIs REST en Python y Java, bases de datos y tests: mis prácticas en NAX Solutions y Beply, y los proyectos en los que he construido el backend.",
+      "experienceLead": "Dos prácticas en las que trabajé en producción, no en ejercicios.",
+      "projectsLead": "Lo que he construido, con las tecnologías clave de cada proyecto.",
+      "metaTitle": "Ingeniería Backend · Saúl Conejo Mínguez",
+      "metaDescription": "Proyectos y experiencia backend de Saúl Conejo Mínguez: APIs REST con Django Ninja y Spring Boot, PostgreSQL, Docker, tests con JUnit y Pytest, y CI/CD.",
+      "art": ["Cliente", "API", "Base de datos"]
+    }
   },
   "skills": {
     "title": "Habilidades",

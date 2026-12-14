@@ -1,0 +1,96 @@
+---
+// One profile's page (/ai/, /backend/ and their /en/ twins): its CV, experience and projects.
+import Base from "../layouts/Base.astro";
+import Contact from "./Contact.astro";
+import CvLink from "./CvLink.astro";
+import Experience from "./Experience.astro";
+import Featured from "./Featured.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import Icon from "./Icon.astro";
+import ProfileArt from "./ProfileArt.astro";
+import Projects from "./Projects.astro";
+import {
+  fill,
+  getProfile,
+  getText,
+  homePath,
+  localized,
+  profile,
+  profilePath,
+} from "../lib/content.js";
+
+const { lang, id } = Astro.props;
+const text = getText(lang).profiles;
+const own = text[id];
+const data = getProfile(id);
+const other = profile.profiles.find((item) => item.id !== id).id;
+const paths = { es: profilePath(id, "es"), en: profilePath(id, "en") };
+---
+
+<Base lang={lang} title={own.metaTitle} description={own.metaDescription} paths={paths}>
+  <Header lang={lang} paths={paths} />
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__panel profile-hero">
+        <div>
+          <nav class="crumbs mono" aria-label={text.breadcrumb}>
+            <ol>
+              <li>
+                <a href={homePath(lang)}>{text.home}</a>
+              </li>
+              <li aria-current="page">{own.name}</li>
+            </ol>
+          </nav>
+          <h1>{own.name}</h1>
+          <p class="hero__role">
+            {localized(data.role, lang)} · {profile.name}
+          </p>
+          <p class="hero__line">{own.lead}</p>
+          <ul class="chips" aria-label="Stack">
+            {data.focus.map((item) => (
+              <li class="chip chip--work">{localized(item, lang)}</li>
+            ))}
+          </ul>
+          <div class="actions">
+            <CvLink lang={lang} variant={id} label={fill(text.cv, { name: own.short })} primary />
+            <a class="btn" href="#contact">
+              <Icon name="mail" />
+              {getText(lang).hero.contact}
+            </a>
+            <a class="btn" href={profilePath(other, lang)}>
+              {fill(text.other, { name: text[other].short })}
+              <Icon name="chevronRight" />
+            </a>
+          </div>
+        </div>
+        <div class="profile-hero__art">
+          <ProfileArt lang={lang} id={id} />
+        </div>
+      </div>
+    </section>
+
+    {data.featured && <Featured lang={lang} />}
+    <Experience
+      lang={lang}
+      companies={data.experience}
+      title={text.experienceTitle}
+      lead={own.experienceLead}
+    />
+    <Projects lang={lang} ids={data.projects} lead={own.projectsLead} />
+
+    <nav class="container page-nav" aria-label={text.pageNav}>
+      <a class="btn" href={homePath(lang)}>
+        <Icon name="chevronLeft" />
+        {text.back}
+      </a>
+      <a class="btn" href={profilePath(other, lang)}>
+        {fill(text.other, { name: text[other].short })}
+        <Icon name="chevronRight" />
+      </a>
+    </nav>
+
+    <Contact lang={lang} variant={id} />
+  </main>
+  <Footer lang={lang} />
+</Base>

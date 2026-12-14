@@ -4,10 +4,17 @@ import "@fontsource/jetbrains-mono/400.css";
 import "../styles/global.css";
 import { getText, homePath, localized, plainName, profile } from "../lib/content.js";
 
-const { lang, title, description, noindex = false } = Astro.props;
+// `paths` gives this page in each language, for the canonical and hreflang links.
+const {
+  lang,
+  title,
+  description,
+  noindex = false,
+  paths = { es: homePath("es"), en: homePath("en") },
+} = Astro.props;
 const text = getText(lang);
 const site = profile.site;
-const canonical = new URL(homePath(lang), site).href;
+const canonical = new URL(paths[lang], site).href;
 const ogImage = new URL("/og-image.png", site).href;
 
 const person = {
@@ -40,9 +47,9 @@ const website = {
     <meta name="description" content={description ?? text.meta.description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es" href={new URL("/", site).href} />
-    <link rel="alternate" hreflang="en" href={new URL("/en/", site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
+    <link rel="alternate" hreflang="es" href={new URL(paths.es, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.es, site).href} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
