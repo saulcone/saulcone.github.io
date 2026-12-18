@@ -1,0 +1,112 @@
+{
+  "sunfish": {
+    "name": "Ocean sunfish",
+    "facts": [
+      "One of the heaviest bony fish in the world: its family's record is over 2.7 tonnes.",
+      "It has no true tail: its body ends in a kind of rudder called the clavus.",
+      "A single female can carry around 300 million eggs.",
+      "It dives into cold water to hunt jellyfish, then comes up to the surface to warm up.",
+      "Its scientific name, Mola, is Latin for “millstone”, because of its shape."
+    ]
+  },
+  "octopus": {
+    "name": "Octopus",
+    "facts": [
+      "It has three hearts, and the main one stops while it swims.",
+      "Its blood is blue, because it carries oxygen with copper instead of iron.",
+      "Two thirds of its neurons are in its arms.",
+      "It has no bones: it can squeeze through almost any gap its beak fits into.",
+      "To go fast it swims by jet propulsion, arms trailing behind. Just like this one."
+    ]
+  },
+  "clownfish": {
+    "name": "Clownfish",
+    "facts": [
+      "They are all born male, and the dominant one in the group can become female.",
+      "It lives among the tentacles of anemones: a layer of mucus protects it from their sting.",
+      "It makes noise: it snaps its jaw shut and its teeth click.",
+      "The male does most of the egg care: he cleans them and fans them with his fins.",
+      "There are about 30 species, and not all of them are orange."
+    ]
+  },
+  "angelfish": {
+    "name": "Angelfish",
+    "facts": [
+      "In many species, the young have such different colours that they look like another fish.",
+      "You can tell it from a butterflyfish by a spine it has next to its gills.",
+      "Many species eat sponges, which few fish do.",
+      "In many species they are born female and some become male.",
+      "Its family has close to 90 species."
+    ]
+  },
+  "chromis": {
+    "name": "Blue-green chromis",
+    "facts": [
+      "It shifts between green and blue depending on how the light hits it.",
+      "When there is danger, the whole group hides among the branches of the coral.",
+      "It belongs to the same family as the clownfish.",
+      "The male prepares the nest, and several females lay their eggs in it.",
+      "In the breeding season, the male can turn yellow."
+    ]
+  },
+  "anthias": {
+    "name": "Anthias",
+    "facts": [
+      "They are all born female. If the group's male disappears, one of them takes his place and changes sex.",
+      "It lives in harems: one male with several females.",
+      "It is related to groupers, even though it fits in the palm of your hand.",
+      "It feeds mostly on plankton it catches in the water.",
+      "One of its species, Anthias anthias, lives in the Mediterranean."
+    ]
+  },
+  "seahorse": {
+    "name": "Seahorse",
+    "facts": [
+      "It is the male who gets pregnant and gives birth.",
+      "It moves each eye separately, like a chameleon.",
+      "It has no stomach and no teeth, so it eats almost non-stop.",
+      "It holds on to plants with its tail so the current doesn't carry it away.",
+      "The dwarf seahorse is known as the slowest fish: about a metre and a half per hour."
+    ]
+  },
+  "crab": {
+    "name": "Crab",
+    "facts": [
+      "It walks sideways because its legs bend to the sides, not forwards.",
+      "Walking sideways is an invention from about 200 million years ago.",
+      "It has ten legs, counting the claws.",
+      "To grow, it has to climb out of its shell and make a bigger one.",
+      "The Japanese spider crab measures up to 3.7 metres from leg tip to leg tip."
+    ]
+  },
+  "starfish": {
+    "name": "Starfish",
+    "facts": [
+      "It is not a fish: it is an echinoderm, related to sea urchins.",
+      "If it loses an arm, it can grow it back.",
+      "It has no brain and no blood: sea water runs through its body.",
+      "Many species push their stomach out of their body to eat.",
+      "Not all of them have five arms: some have 10, 20 or even 40."
+    ]
+  },
+  "coral": {
+    "name": "Coral",
+    "facts": [
+      "It is not a plant or a rock: it is a colony of tiny animals called polyps.",
+      "Algae live inside it and give it food and much of its colour.",
+      "If the water gets too warm, it expels its algae and turns white.",
+      "Reefs cover less than 1% of the sea floor, but are home to about 25% of marine life.",
+      "The Great Barrier Reef is more than 2,300 kilometres long."
+    ]
+  },
+  "drone": {
+    "name": "Explorer drone",
+    "facts": [
+      "Not an animal: it is a nod to my thesis, a simulated drone that navigates by what it sees.",
+      "The one in my thesis moves indoors, in a Unity simulation. This one got lost.",
+      "The one in my thesis reached 64.4% of its goals, versus 22.2% for the approach it started from.",
+      "The one in my thesis repeats three steps: See, Point and Fly.",
+      "The “eyes” of the one in my thesis are Qwen3-VL, a vision-language model I used in the cloud."
+    ]
+  }
+}

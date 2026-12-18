@@ -1,0 +1,112 @@
+{
+  "sunfish": {
+    "name": "Pez luna",
+    "facts": [
+      "Es de los peces óseos más pesados del mundo: el récord de su familia supera las 2,7 toneladas.",
+      "No tiene una cola de verdad: su cuerpo acaba en una especie de timón llamado clavus.",
+      "Una hembra puede llevar unos 300 millones de huevos.",
+      "Baja a aguas frías a cazar medusas y luego sube a la superficie a recuperar calor.",
+      "Su nombre científico, Mola, significa «piedra de molino» en latín, por su forma."
+    ]
+  },
+  "octopus": {
+    "name": "Pulpo",
+    "facts": [
+      "Tiene tres corazones, y el principal se para mientras nada.",
+      "Su sangre es azul, porque transporta el oxígeno con cobre en vez de hierro.",
+      "Dos tercios de sus neuronas están en los brazos.",
+      "No tiene huesos: puede colarse por casi cualquier hueco en el que le quepa el pico.",
+      "Para ir deprisa nada a chorro, con los brazos estirados detrás. Justo como este."
+    ]
+  },
+  "clownfish": {
+    "name": "Pez payaso",
+    "facts": [
+      "Todos nacen machos, y el dominante del grupo puede convertirse en hembra.",
+      "Vive entre los tentáculos de las anémonas: una capa de mucosidad lo protege de su picadura.",
+      "Hace ruido: cierra la mandíbula de golpe y sus dientes chasquean.",
+      "Es el macho quien más cuida de los huevos: los limpia y les da aire con las aletas.",
+      "Hay unas 30 especies, y no todas son naranjas."
+    ]
+  },
+  "angelfish": {
+    "name": "Pez ángel",
+    "facts": [
+      "En muchas especies, los jóvenes tienen colores tan distintos que parecen otro pez.",
+      "Se distingue del pez mariposa por una espina que tiene junto a las branquias.",
+      "Muchas especies comen esponjas, algo que pocos peces hacen.",
+      "En muchas especies nacen hembras y algunas se convierten en machos.",
+      "Su familia tiene cerca de 90 especies."
+    ]
+  },
+  "chromis": {
+    "name": "Damisela verdeazulada",
+    "facts": [
+      "Cambia entre el verde y el azul según cómo le dé la luz.",
+      "Si hay peligro, todo el grupo se esconde entre las ramas del coral.",
+      "Es de la misma familia que el pez payaso.",
+      "El macho prepara el nido, y varias hembras ponen en él sus huevos.",
+      "En época de cría, el macho puede volverse amarillo."
+    ]
+  },
+  "anthias": {
+    "name": "Anthias",
+    "facts": [
+      "Todos nacen hembras. Si el macho del grupo desaparece, una de ellas ocupa su lugar y cambia de sexo.",
+      "Vive en harenes: un macho con varias hembras.",
+      "Es pariente de los meros, aunque quepa en la palma de la mano.",
+      "Se alimenta sobre todo de plancton que atrapa en el agua.",
+      "Una de sus especies, Anthias anthias, vive en el Mediterráneo."
+    ]
+  },
+  "seahorse": {
+    "name": "Caballito de mar",
+    "facts": [
+      "Es el macho quien se queda embarazado y da a luz.",
+      "Mueve cada ojo por separado, como un camaleón.",
+      "No tiene estómago ni dientes, así que come casi sin parar.",
+      "Se agarra a las plantas con la cola para que no lo arrastre la corriente.",
+      "El caballito enano tiene fama de ser el pez más lento: alrededor de metro y medio por hora."
+    ]
+  },
+  "crab": {
+    "name": "Cangrejo",
+    "facts": [
+      "Camina de lado porque sus patas se doblan hacia los lados, no hacia delante.",
+      "Andar de lado es un invento de hace unos 200 millones de años.",
+      "Tiene diez patas, contando las pinzas.",
+      "Para crecer tiene que salir de su caparazón y fabricar otro más grande.",
+      "El cangrejo gigante japonés mide hasta 3,7 metros de punta a punta de las patas."
+    ]
+  },
+  "starfish": {
+    "name": "Estrella de mar",
+    "facts": [
+      "No es un pez: es un equinodermo, pariente de los erizos de mar.",
+      "Si pierde un brazo, puede volver a crecerle.",
+      "No tiene cerebro ni sangre: por su cuerpo circula agua de mar.",
+      "Muchas especies sacan el estómago fuera del cuerpo para comer.",
+      "No todas tienen cinco brazos: las hay con 10, 20 y hasta 40."
+    ]
+  },
+  "coral": {
+    "name": "Coral",
+    "facts": [
+      "No es una planta ni una roca: es una colonia de animales diminutos llamados pólipos.",
+      "Dentro de él viven algas que le dan alimento y buena parte de su color.",
+      "Si el agua se calienta demasiado, expulsa sus algas y se queda blanco.",
+      "Los arrecifes ocupan menos del 1 % del fondo del mar, pero albergan cerca del 25 % de la vida marina.",
+      "La Gran Barrera de Coral mide más de 2.300 kilómetros."
+    ]
+  },
+  "drone": {
+    "name": "Dron explorador",
+    "facts": [
+      "No es un animal: es un guiño a mi TFG, un dron simulado que navega guiado por lo que ve.",
+      "El de mi TFG se mueve por interiores en una simulación de Unity. Este se ha perdido.",
+      "El de mi TFG alcanzó el 64,4 % de las metas, frente al 22,2 % de la propuesta de partida.",
+      "El de mi TFG repite tres pasos: ver (See), señalar (Point) y avanzar (Fly).",
+      "Los «ojos» del de mi TFG son Qwen3-VL, un modelo de visión y lenguaje que usé en la nube."
+    ]
+  }
+}

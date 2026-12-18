@@ -1140,7 +1140,8 @@ a:hover {
 
 /* Sea at both sides of the content. The same width is in Sea.astro. */
 .sea,
-.sea-toggle {
+.sea-tools,
+.sea-tip {
   display: none;
 }
 
@@ -1156,17 +1157,50 @@ a:hover {
     pointer-events: none;
   }
 
-  .sea-toggle:not([hidden]) {
+  .sea-hover body {
+    cursor: help;
+  }
+
+  .sea-tools:not([hidden]) {
     position: fixed;
     top: calc(var(--header-height) + 0.75rem);
     right: 0.75rem;
     z-index: 5;
-    display: inline-grid;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .sea-tools .icon-btn {
     background: var(--surface);
   }
 
-  .sea-toggle:hover {
+  .sea-tools .icon-btn:hover {
     background: var(--accent-soft);
+  }
+
+  .sea-tip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    display: block;
+    width: 16rem;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--shadow) 25%, transparent);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .sea-tip:empty {
+    visibility: hidden;
+  }
+
+  .sea-tip strong {
+    color: var(--accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
   }
 
   /* Keeps the line above the footer out of the water. */

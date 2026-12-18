@@ -119,10 +119,21 @@ for (const project of profile.projects) {
   }
 }
 
+// The animals of the sea need the same entries, with as many facts, in both languages.
+const readSea = (lang) =>
+  JSON.parse(readFileSync(new URL(`../src/i18n/sea.${lang}.json`, import.meta.url), "utf8"));
+const sea = { es: readSea("es"), en: readSea("en") };
+for (const kind of new Set([...Object.keys(sea.es), ...Object.keys(sea.en)])) {
+  const [es, en] = [sea.es[kind], sea.en[kind]];
+  if (!es?.name || !en?.name || !(es.facts?.length > 1) || es.facts.length !== en.facts?.length) {
+    errors.push(`sea.*.json: ${kind} is not the same in both languages`);
+  }
+}
+
 if (errors.length > 0) {
-  console.error("data/profile.json is not valid:");
+  console.error("The data is not valid:");
   errors.forEach((error) => console.error(`  - ${error}`));
   process.exit(1);
 }
 
-console.log("data/profile.json is valid.");
+console.log("The data is valid.");

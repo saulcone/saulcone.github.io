@@ -8,24 +8,63 @@ const text = getText(lang).a11y;
 ---
 
 <canvas class="sea" aria-hidden="true" data-sea></canvas>
-<button class="icon-btn sea-toggle" type="button" data-sea-toggle hidden>
-  <span class="sea-toggle__pause">
-    <Icon name="pause" />
-    <span class="visually-hidden">{text.pauseSea}</span>
-  </span>
-  <span class="sea-toggle__play">
-    <Icon name="play" />
-    <span class="visually-hidden">{text.playSea}</span>
-  </span>
-</button>
+<div class="sea-tools" data-sea-tools hidden>
+  <button class="icon-btn sea-toggle" type="button" data-sea-toggle>
+    <span class="sea-toggle__pause">
+      <Icon name="pause" />
+      <span class="visually-hidden">{text.pauseSea}</span>
+    </span>
+    <span class="sea-toggle__play">
+      <Icon name="play" />
+      <span class="visually-hidden">{text.playSea}</span>
+    </span>
+  </button>
+  <!-- The same facts as pointing at an animal, for keyboards and screen readers. -->
+  <button class="icon-btn" type="button" data-sea-next>
+    <Icon name="fish" />
+    <span class="visually-hidden">{text.meetAnimal}</span>
+  </button>
+</div>
+<div class="sea-tip" role="status" data-sea-tip></div>
 
 <script>
   const canvas = document.querySelector("[data-sea]");
+  const tools = document.querySelector("[data-sea-tools]");
   const button = document.querySelector("[data-sea-toggle]");
+  const nextButton = document.querySelector("[data-sea-next]");
+  const tip = document.querySelector("[data-sea-tip]");
   // Same width as in global.css. Narrower screens never download the drawing code.
   const wide = matchMedia("(min-width: 1360px)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let sea;
+  let animals;
+  const lastFact = {};
+
+  // A random fact, but never the same one twice in a row.
+  const pickFact = (kind) => {
+    const facts = animals[kind].facts.filter((fact) => fact !== lastFact[kind]);
+    lastFact[kind] = facts[Math.floor(Math.random() * facts.length)];
+    return lastFact[kind];
+  };
+
+  const showAnimal = (found) => {
+    document.documentElement.classList.toggle("sea-hover", Boolean(found && !found.pinned));
+    if (!found) return tip.replaceChildren();
+    const name = document.createElement("strong");
+    const fact = document.createElement("p");
+    name.textContent = animals[found.kind].name;
+    fact.textContent = pickFact(found.kind);
+    tip.replaceChildren(name, fact);
+    // Right under the animal, or over it if there is no room, and always inside the window.
+    const gap = 6;
+    const { clientWidth, clientHeight } = document.documentElement;
+    const { offsetWidth: width, offsetHeight: height } = tip;
+    const left = found.left + found.width / 2 - width / 2;
+    const below = found.top + found.height + gap;
+    const top = below + height + gap > clientHeight ? found.top - height - gap : below;
+    tip.style.left = `${Math.max(gap, Math.min(clientWidth - width - gap, left))}px`;
+    tip.style.top = `${top}px`;
+  };
 
   // Storage can be blocked by the browser; the button then works for the current page only.
   let choice = null;
@@ -37,9 +76,15 @@ const text = getText(lang).a11y;
   const update = async () => {
     if (!wide.matches) return sea?.pause();
     if (!sea) {
-      const { createSea } = await import("../lib/sea.js");
-      sea ??= createSea(canvas);
-      button.hidden = false;
+      const [{ createSea }, facts] = await Promise.all([
+        import("../lib/sea.js"),
+        document.documentElement.lang === "en"
+          ? import("../i18n/sea.en.json")
+          : import("../i18n/sea.es.json"),
+      ]);
+      animals = facts.default;
+      sea ??= createSea(canvas, showAnimal);
+      tools.hidden = false;
     }
     button.classList.toggle("is-paused", isPaused());
     sea.refresh();
@@ -54,6 +99,23 @@ const text = getText(lang).a11y;
     } catch {}
     update();
   });
+  nextButton.addEventListener("click", () => sea.next());
+  nextButton.addEventListener("blur", () => sea.release());
+
+  // The canvas is behind the page, so the pointer is followed from the document.
+  const follow = (event) => {
+    if (!sea || !wide.matches || tip.contains(event.target)) return;
+    const covered = event.target.closest?.(".site-header, .sea-tools");
+    sea.point(covered ? null : { x: event.clientX, y: event.clientY });
+  };
+  document.addEventListener("pointermove", follow);
+  document.addEventListener("pointerdown", (event) => {
+    if (!tools.contains(event.target) && !tip.contains(event.target)) sea?.release();
+    follow(event);
+  });
+  document.documentElement.addEventListener("pointerleave", () => sea?.point(null));
+  document.addEventListener("keydown", (event) => event.key === "Escape" && sea?.dismiss());
+
   wide.addEventListener("change", update);
   calm.addEventListener("change", update);
   addEventListener("resize", () => wide.matches && sea?.refresh());

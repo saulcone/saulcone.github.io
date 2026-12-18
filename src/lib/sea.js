@@ -245,18 +245,34 @@ const THEMES = {
   },
 };
 
-// `y` is the depth, from 0 (top) to 1 (just above the sand). Negative speeds swim to the left.
+// `kind` is its entry in src/i18n/sea.*.json. `y` is the depth, from 0 (top) to 1 (just above the sand). Negative speeds swim to the left.
 // `beat` is how many
 // times per second it moves, and `large` ones are drawn at twice their size if they fit. The first six are always there; wider sides get more.
 const FISH = [
-  { sprite: "sunfish", color: "silver", y: 0.24, speed: 4, beat: 1.5, large: true },
-  { sprite: "sunfish", color: "silver", y: 0.5, speed: -3, beat: 1.2, large: true },
-  { sprite: "octopus", color: "red", y: 0.74, speed: -7, beat: 2 },
-  { sprite: "octopus", color: "red", y: 0.89, speed: 6, beat: 1.6 },
-  { sprite: "striped", color: "orange", y: 0.45, speed: 9 },
-  { sprite: "small", color: "teal", y: 0.12, speed: -13, school: true },
-  { sprite: "tall", color: "yellow", y: 0.8, speed: 6 },
-  { sprite: "small", color: "pink", y: 0.21, speed: 12, school: true },
+  {
+    kind: "sunfish",
+    sprite: "sunfish",
+    color: "silver",
+    y: 0.24,
+    speed: 4,
+    beat: 1.5,
+    large: true,
+  },
+  {
+    kind: "sunfish",
+    sprite: "sunfish",
+    color: "silver",
+    y: 0.5,
+    speed: -3,
+    beat: 1.2,
+    large: true,
+  },
+  { kind: "octopus", sprite: "octopus", color: "red", y: 0.74, speed: -7, beat: 2 },
+  { kind: "octopus", sprite: "octopus", color: "red", y: 0.89, speed: 6, beat: 1.6 },
+  { kind: "clownfish", sprite: "striped", color: "orange", y: 0.45, speed: 9 },
+  { kind: "chromis", sprite: "small", color: "teal", y: 0.12, speed: -13, school: true },
+  { kind: "angelfish", sprite: "tall", color: "yellow", y: 0.8, speed: 6 },
+  { kind: "anthias", sprite: "small", color: "pink", y: 0.21, speed: 12, school: true },
 ];
 // They float in place among the weeds, one at each side, looking at the content.
 const SEAHORSES = [
@@ -335,13 +351,28 @@ const makeRandom = (seed) => () => {
   return seed / 2147483647;
 };
 
-export const createSea = (canvas) => {
+// `onFocus` is called with the animal that the visitor is looking at, which stops to be read about,
+// or with null.
+export const createSea = (canvas, onFocus) => {
   const ctx = canvas.getContext("2d");
-  const fish = FISH.map((item) => ({ ...item, at: Math.random() }));
+  // Each one has its own clock, so that one can stop while the rest go on.
+  const fish = FISH.map((item) => ({ ...item, at: Math.random(), clock: 0 }));
+  const seahorses = SEAHORSES.map((item) => ({ ...item, kind: "seahorse", clock: 0 }));
+  const crabs = [0, 1].map(() => ({ kind: "crab", clock: 0 }));
+  const drone = { kind: "drone", clock: 0 };
   let time = 0;
   let scene;
   let request = 0;
   let last = 0;
+  // Where each animal was drawn in the last frame, from back to front.
+  let boxes = [];
+  let focus = null;
+  let pointer = null;
+  // Chosen with the button instead of the pointer, so it stays until something else replaces it.
+  let pinned = false;
+  // Closed with Escape: not shown again until the pointer leaves it.
+  let muted = null;
+  const met = new Set();
 
   const build = () => {
     const theme = THEMES[document.documentElement.dataset.theme] ?? THEMES.light;
@@ -393,18 +424,25 @@ export const createSea = (canvas) => {
     }
 
     const weeds = [];
-    const crabs = [];
+    const stills = [];
     const bubbles = [];
     sides.forEach((left, index) => {
       const place = (name, colors, at) => {
         const image = sprite(name, colors);
         const x = left + Math.round(at * (side - image.width));
-        back.drawImage(image, x, sandTop(x + image.width / 2) - image.height + 2);
+        const y = sandTop(x + image.width / 2) - image.height + 2;
+        back.drawImage(image, x, y);
+        return { x, y, width: image.width, height: image.height };
       };
       place("rock", theme.rock, index ? 0.85 : 0.1);
-      if (side > 34) place("coral", theme.coral, index ? 0.3 : 0.8);
+      if (side > 34) {
+        const box = place("coral", theme.coral, index ? 0.3 : 0.8);
+        stills.push({ ...box, animal: { kind: "coral" } });
+      }
       const star = sprite("starfish", theme.starfish);
-      back.drawImage(star, left + Math.round((index ? 0.15 : 0.6) * (side - 7)), floor + 6);
+      const starX = left + Math.round((index ? 0.15 : 0.6) * (side - 7));
+      back.drawImage(star, starX, floor + 6);
+      stills.push({ x: starX, y: floor + 6, width: 7, height: 6, animal: { kind: "starfish" } });
 
       const count = Math.max(3, Math.round(side / 9));
       for (let i = 0; i < count; i++) {
@@ -415,7 +453,8 @@ export const createSea = (canvas) => {
           colors: pick(theme.weeds),
         });
       }
-      crabs.push({ left, range: side - 13, phase: index * 0.8 + 0.2, speed: 4 + index });
+      const walk = { left, range: side - 13, phase: index * 0.8 + 0.2, speed: 4 + index };
+      Object.assign(crabs[index], walk);
       for (let i = 0; i < 4; i++) {
         bubbles.push({ x: left + 2 + random() * (side - 6), phase: random(), size: 1 + (i % 3) });
       }
@@ -442,20 +481,20 @@ export const createSea = (canvas) => {
         ? [item.sprite, step].map((name) => sprite(name, colors, { flip, large }))
         : [0, 1].map((skip) => sprite(item.sprite, colors, { flip, skip, large }));
     }
-    const seahorses = SEAHORSES.map(({ color, x, y }, index) => ({
-      x: sides[index] + Math.round(x * (side - 9)),
-      y: Math.round(y * floor),
-      frames: [0, 1].map((skip) =>
-        sprite("seahorse", theme.fish[color], { flip: index === 1, skip }),
-      ),
-    }));
+    seahorses.forEach((item, index) => {
+      item.left = sides[index] + Math.round(item.x * (side - 9));
+      item.top = Math.round(item.y * floor);
+      item.frames = [0, 1].map((skip) =>
+        sprite("seahorse", theme.fish[item.color], { flip: index === 1, skip }),
+      );
+    });
     const crabFrames = ["crab", "crabStep"].map((name) => sprite(name, theme.crab));
     const droneFrames = [false, true].map((flip) =>
       ["drone", "droneSpin"].map((name) => paintDrone(SPRITES[name], theme, flip)),
     );
     scene = {
-      ...{ theme, width, height, side, floor, sandTop },
-      ...{ backdrop, mask, weeds, crabs, crabFrames, droneFrames, bubbles, seahorses, swimmers },
+      ...{ theme, scale, width, height, side, floor, sandTop },
+      ...{ backdrop, mask, weeds, stills, crabFrames, droneFrames, bubbles, swimmers },
     };
   };
 
@@ -482,15 +521,21 @@ export const createSea = (canvas) => {
     ctx.fillRect(left + 3, top + 1, 1, 2);
   };
 
+  const drawAnimal = (animal, image, x, y) => {
+    ctx.drawImage(image, x, y);
+    boxes.push({ animal, x, y, width: image.width, height: image.height });
+  };
+
   // Walks to one end, rests, and comes back.
-  const drawCrab = ({ left, range, phase, speed }) => {
-    const turn = (((time * speed) / (range + 20) + phase) % 2) * (range + 20);
+  const drawCrab = (animal) => {
+    const { left, range, phase, speed, clock } = animal;
+    const turn = (((clock * speed) / (range + 20) + phase) % 2) * (range + 20);
     const there = turn < range + 20 ? turn : 2 * (range + 20) - turn;
     const at = Math.max(0, Math.min(range, there - 10));
-    const walking = at > 0 && at < range;
+    const walking = at > 0 && at < range && animal !== focus?.animal;
     const x = Math.round(left + at);
     const image = scene.crabFrames[walking ? Math.floor(time * 5) % 2 : 0];
-    ctx.drawImage(image, x, scene.sandTop(x + 6) - 4);
+    drawAnimal(animal, image, x, scene.sandTop(x + 6) - 4);
   };
 
   // The way across leaves out the width of the content, so what goes behind it comes out at the
@@ -503,46 +548,87 @@ export const createSea = (canvas) => {
     return Math.round(x < side + HIDDEN ? x : x + width - 2 * side - image.width - HIDDEN);
   };
 
-  const drawFish = ({ frames, speed, y, at, school, beat = 4 }, index) => {
+  const drawFish = (animal, index) => {
+    const { frames, speed, y, at, clock, school, beat = 4 } = animal;
     const image = frames[Math.floor(time * beat + index) % 2];
     const way = wayOf(image);
-    const top = y * (scene.floor - 24) + 10 + Math.sin(time * 0.8 + index * 2) * 2;
+    const top = y * (scene.floor - 24) + 10 + Math.sin(clock * 0.8 + index * 2) * 2;
     for (const [behind, below] of school ? SCHOOL : SCHOOL.slice(0, 1)) {
       const along = (at * way + behind * Math.sign(speed) + way) % way;
-      ctx.drawImage(image, toScreen(along, image), Math.round(top + below));
+      drawAnimal(animal, image, toScreen(along, image), Math.round(top + below));
     }
   };
 
-  const drawSeahorse = ({ frames, x, y }, index) => {
-    const left = x + Math.round(Math.sin(time * 0.35 + index * 2) * 3);
-    const top = y + Math.round(Math.sin(time * 0.9 + index * 3) * 4);
-    ctx.drawImage(frames[Math.floor(time * 6) % 2], left, top);
+  const drawSeahorse = (animal, index) => {
+    const { frames, left, top, clock } = animal;
+    const x = left + Math.round(Math.sin(clock * 0.35 + index * 2) * 3);
+    const y = top + Math.round(Math.sin(clock * 0.9 + index * 3) * 4);
+    drawAnimal(animal, frames[Math.floor(time * 6) % 2], x, y);
   };
 
   const drawDrone = () => {
     const way = wayOf(scene.droneFrames[0][0]);
     const trip = way / DRONE.speed + DRONE.rest;
-    const clock = time - DRONE.firstRest;
+    const clock = drone.clock - DRONE.firstRest;
     const count = Math.floor(clock / trip);
     const done = (clock - count * trip) * DRONE.speed;
     if (clock < 0 || done > way) return;
     const back = count % 2;
     const image = scene.droneFrames[back][Math.floor(time * 7) % 2];
-    const top = DRONE.depths[back] * scene.floor + Math.sin(time * 1.2) * 2;
-    ctx.drawImage(image, toScreen(back ? way - done : done, image), Math.round(top));
+    const top = DRONE.depths[back] * scene.floor + Math.sin(drone.clock * 1.2) * 2;
+    drawAnimal(drone, image, toScreen(back ? way - done : done, image), Math.round(top));
   };
 
   const draw = () => {
     ctx.globalCompositeOperation = "source-over";
     ctx.drawImage(scene.backdrop, 0, 0);
+    boxes = [...scene.stills];
     scene.weeds.forEach(drawWeed);
     scene.bubbles.forEach(drawBubble);
     scene.swimmers.forEach(drawFish);
-    scene.seahorses.forEach(drawSeahorse);
+    seahorses.forEach(drawSeahorse);
     drawDrone();
-    scene.crabs.forEach(drawCrab);
+    crabs.forEach(drawCrab);
     ctx.globalCompositeOperation = "destination-out";
     ctx.drawImage(scene.mask, 0, 0);
+  };
+
+  const setFocus = (box) => {
+    if (box?.animal === focus?.animal) return;
+    focus = box;
+    if (!box) return onFocus(null);
+    const [left, top, width, height] = [box.x, box.y, box.width, box.height].map(
+      (value) => value * scene.scale,
+    );
+    onFocus({ kind: box.animal.kind, left, top, width, height, pinned });
+  };
+
+  // The one in focus keeps it a bit beyond its edges, so it doesn't flicker.
+  const findAnimal = ({ x, y }) => {
+    const { width, side } = scene;
+    if (x >= side && x < width - side) return null;
+    const isOver = (box, pad) =>
+      x >= box.x - pad &&
+      x < box.x + box.width + pad &&
+      y >= box.y - pad &&
+      y < box.y + box.height + pad;
+    const current = boxes.find((box) => box.animal === focus?.animal && isOver(box, 3));
+    return current ?? boxes.findLast((box) => isOver(box, 0)) ?? null;
+  };
+
+  // Only when the pointer moves: if an animal swims under a still one, it must not interrupt.
+  const look = () => {
+    const found = pointer && findAnimal(pointer);
+    if (found && found.animal === muted) return;
+    muted = null;
+    if (found) pinned = false;
+    if (found || !pinned) setFocus(found);
+  };
+
+  const dismiss = () => {
+    muted = focus?.animal ?? null;
+    pinned = false;
+    setFocus(null);
   };
 
   const tick = (now) => {
@@ -552,7 +638,10 @@ export const createSea = (canvas) => {
     const seconds = Math.min(now - last, 100) / 1000;
     last = now;
     time += seconds;
-    for (const item of scene.swimmers) {
+    for (const item of [...scene.swimmers, ...seahorses, ...crabs, drone]) {
+      if (item === focus?.animal) continue;
+      item.clock += seconds;
+      if (!("at" in item)) continue;
       item.at = (item.at + (item.speed * seconds) / wayOf(item.frames[0]) + 1) % 1;
     }
     draw();
@@ -561,6 +650,8 @@ export const createSea = (canvas) => {
   return {
     // Draws the scene again, for a new window size or colour mode.
     refresh() {
+      pinned = false;
+      setFocus(null);
       build();
       draw();
     },
@@ -570,6 +661,35 @@ export const createSea = (canvas) => {
     },
     pause() {
       cancelAnimationFrame(request);
+    },
+    // Where the pointer is, in CSS pixels, or null when it is not over the sea.
+    point(position) {
+      pointer = position && { x: position.x / scene.scale, y: position.y / scene.scale };
+      look();
+    },
+    // Goes to another animal in view, of a kind not seen yet if there is one.
+    next() {
+      const { width, side, scale } = scene;
+      const options = boxes.filter((box) => {
+        const middle = box.x + box.width / 2;
+        const inView = middle > 0 && middle < width && (middle < side || middle > width - side);
+        return inView && box.y * scale > 60 && box.animal !== focus?.animal;
+      });
+      let found = options.find((box) => !met.has(box.animal.kind));
+      if (!found) {
+        met.clear();
+        found = options[0];
+      }
+      if (!found) return;
+      met.add(found.animal.kind);
+      pointer = null;
+      pinned = true;
+      setFocus(found);
+    },
+    dismiss,
+    // Closes only what the button opened.
+    release() {
+      if (pinned) dismiss();
     },
   };
 };

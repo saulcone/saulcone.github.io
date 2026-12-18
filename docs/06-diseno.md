@@ -21,7 +21,7 @@ Navegación fija arriba con anclas a cada sección y selector ES/EN.
 - Cada sección va en su propio panel, alternando blanco y beige para separarlas con un contraste ligero, y sus bloques en recuadros. Los componentes tienen estado hover y respetan `prefers-reduced-motion`.
 - Espaciado generoso, máximo ~1100 px de ancho de contenido.
 - Iconos sencillos y coherentes (una sola librería).
-- A los lados del contenido, en pantallas de 1360 px o más, un mar en pixel art (`src/lib/sea.js`) con peces (entre ellos, peces luna), pulpos, caballitos de mar, cangrejos, algas y un dron submarino que cruza de vez en cuando (guiño al TFG). Es decorativo, tiene versión clara y oscura, y se puede pausar; con `prefers-reduced-motion` sale quieto.
+- A los lados del contenido, en pantallas de 1360 px o más, un mar en pixel art (`src/lib/sea.js`) con peces (entre ellos, peces luna), pulpos, caballitos de mar, cangrejos, algas y un dron submarino que cruza de vez en cuando (guiño al TFG). Es decorativo, tiene versión clara y oscura, y se puede pausar; con `prefers-reduced-motion` sale quieto. Al señalar un animal, se para y muestra su nombre y un dato al azar de `src/i18n/sea.es.json` o `sea.en.json`; el botón del pez hace lo mismo con el teclado.
 - Animaciones mínimas: aparición suave al hacer scroll, respetando `prefers-reduced-motion`.
 
 ## Página de detalle del TFG
