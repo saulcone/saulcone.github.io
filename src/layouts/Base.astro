@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "../styles/global.css";
+import ThemeScript from "../components/ThemeScript.astro";
 import { getText, homePath, localized, plainName, profile } from "../lib/content.js";
 
 // `paths` gives this page in each language, for the canonical and hreflang links.
@@ -54,7 +55,7 @@ const website = {
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f6f2ea" />
+    <ThemeScript />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.name} />

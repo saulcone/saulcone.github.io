@@ -17,6 +17,7 @@ Navegación fija arriba con anclas a cada sección y selector ES/EN.
 ## Estilo visual
 - Tipografía: una sans moderna para texto (p. ej., Inter o similar) y una monoespaciada para detalles técnicos (chips, fechas).
 - Color: paleta suave de beige claro y blanco, con un único acento verde azulado. Nada de un color por sección ni bloques oscuros.
+- Modo claro y modo oscuro (marrones muy oscuros y el mismo acento, más claro). Sigue el ajuste del dispositivo; el botón de la cabecera lo cambia y se recuerda solo si es distinto al del dispositivo. Cada color se define una vez en `global.css` con `light-dark(claro, oscuro)`.
 - Cada sección va en su propio panel, alternando blanco y beige para separarlas con un contraste ligero, y sus bloques en recuadros. Los componentes tienen estado hover y respetan `prefers-reduced-motion`.
 - Espaciado generoso, máximo ~1100 px de ancho de contenido.
 - Iconos sencillos y coherentes (una sola librería).

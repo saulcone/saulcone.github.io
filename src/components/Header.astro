@@ -33,28 +33,40 @@ const links = ["projects", "featured", "experience", "skills", "education", "abo
         ))}
       </ul>
     </nav>
-    <details class="lang-menu" data-lang-menu>
-      <summary>
-        <span class="visually-hidden">{`${text.a11y.language}: `}</span>
-        {lang.toUpperCase()}
-        <Icon name="chevronDown" />
-      </summary>
-      <ul class="lang-menu__list">
-        {languages.map((item) => (
-          <li>
-            <a
-              href={paths[item.code]}
-              hreflang={item.code}
-              lang={item.code}
-              aria-current={item.code === lang ? "page" : undefined}
-            >
-              {item.name}
-              {item.code === lang && <Icon name="check" />}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
+    <div class="site-header__tools">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle>
+        <span class="theme-toggle__to-dark">
+          <Icon name="moon" />
+          <span class="visually-hidden">{text.a11y.toDark}</span>
+        </span>
+        <span class="theme-toggle__to-light">
+          <Icon name="sun" />
+          <span class="visually-hidden">{text.a11y.toLight}</span>
+        </span>
+      </button>
+      <details class="lang-menu" data-lang-menu>
+        <summary>
+          <span class="visually-hidden">{`${text.a11y.language}: `}</span>
+          {lang.toUpperCase()}
+          <Icon name="chevronDown" />
+        </summary>
+        <ul class="lang-menu__list">
+          {languages.map((item) => (
+            <li>
+              <a
+                href={paths[item.code]}
+                hreflang={item.code}
+                lang={item.code}
+                aria-current={item.code === lang ? "page" : undefined}
+              >
+                {item.name}
+                {item.code === lang && <Icon name="check" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
   </div>
 </header>
 

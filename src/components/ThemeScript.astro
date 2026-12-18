@@ -1,0 +1,53 @@
+---
+// Sets data-theme on <html> before the first paint, so the page never flashes the other mode.
+// The device's setting decides until the visitor picks the opposite with the header button.
+// The colours are --bg in global.css, for the browser's own bar on phones.
+const barColors = { light: "#f6f2ea", dark: "#131210" };
+---
+
+<meta name="theme-color" content={barColors.light} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={barColors.dark} media="(prefers-color-scheme: dark)" />
+<script is:inline define:vars={{ barColors }}>
+  const root = document.documentElement;
+  const device = matchMedia("(prefers-color-scheme: dark)");
+  const deviceTheme = () => (device.matches ? "dark" : "light");
+
+  // Storage can be blocked by the browser; the button then works for the current page only.
+  const readChoice = () => {
+    try {
+      return localStorage.getItem("theme");
+    } catch {
+      return null;
+    }
+  };
+  // Picking the same mode as the device goes back to following it.
+  const saveChoice = (theme) => {
+    try {
+      if (theme === deviceTheme()) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", theme);
+    } catch {}
+  };
+
+  const apply = (theme) => {
+    root.dataset.theme = theme;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.content = barColors[theme];
+    }
+  };
+  const refresh = () => {
+    const choice = readChoice();
+    apply(choice === "light" || choice === "dark" ? choice : deviceTheme());
+  };
+
+  refresh();
+  device.addEventListener("change", refresh);
+  // Another tab changed the mode, or the back button restored a page with the old one.
+  addEventListener("storage", refresh);
+  addEventListener("pageshow", (event) => event.persisted && refresh());
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-theme-toggle]")) return;
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    saveChoice(theme);
+    apply(theme);
+  });
+</script>

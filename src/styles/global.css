@@ -1,20 +1,25 @@
 :root {
-  color-scheme: light;
+  /* Follows the device; data-theme (see ThemeScript.astro) sets one of the two. */
+  color-scheme: light dark;
 
-  --bg: #f6f2ea;
-  --bg-deep: #ece5d8;
-  --surface: #ffffff;
-  --surface-2: #f8f5ef;
-  --ink: #1a1d21;
-  --muted: #4f565e;
-  --line: #cdc5b5;
-  --line-soft: #e2dccf;
-  --accent: #0b6b66;
-  --accent-strong: #084f4b;
-  --accent-soft: #e2f0ee;
-  --on-accent: #ffffff;
-  --pending-bg: #fff3c4;
-  --pending-ink: #6b4a00;
+  /* Each colour is light-dark(light mode, dark mode). */
+  --bg: light-dark(#f6f2ea, #131210);
+  --bg-deep: light-dark(#ece5d8, #26231f);
+  --surface: light-dark(#ffffff, #1b1a17);
+  --surface-2: light-dark(#f8f5ef, #24221e);
+  --raised: light-dark(#ffffff, #312d28);
+  --chip: light-dark(#ffffff, #1b1a17);
+  --ink: light-dark(#1a1d21, #ece8e1);
+  --muted: light-dark(#4f565e, #b8b1a6);
+  --line: light-dark(#cdc5b5, #4a443c);
+  --line-soft: light-dark(#e2dccf, #3a352f);
+  --accent: light-dark(#0b6b66, #5cc4bb);
+  --accent-strong: light-dark(#084f4b, #8edcd4);
+  --accent-soft: light-dark(#e2f0ee, #16322f);
+  --on-accent: light-dark(#ffffff, #06201e);
+  --pending-bg: light-dark(#fff3c4, #3a2f0c);
+  --pending-ink: light-dark(#6b4a00, #f5d77a);
+  --shadow: light-dark(rgb(70 60 40), rgb(0 0 0));
 
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -24,6 +29,21 @@
   --header-height: 3.5rem;
   --gap: clamp(0.9rem, 2.2vw, 1.4rem);
   --panel-pad: clamp(0.9rem, 4vw, 2.75rem);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Paper is white, so dark mode would print pale text on it. */
+@media print {
+  :root[data-theme] {
+    color-scheme: light;
+  }
 }
 
 *,
@@ -106,18 +126,18 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 1px 6px rgb(70 60 40 / 8%);
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--shadow) 8%, transparent);
 }
 
 /* Panels alternate white and beige, so neighbouring sections stand apart. */
 .section:nth-of-type(even) > .container {
   --surface: var(--bg-deep);
-  --surface-2: #ffffff;
+  --surface-2: var(--raised);
 }
 
 .section.contact > .container {
   --surface: var(--accent-soft);
-  --surface-2: #ffffff;
+  --surface-2: var(--raised);
 
   border-color: var(--accent);
 }
@@ -139,12 +159,12 @@ a:hover {
   z-index: 20;
   padding: 0.5rem 0.9rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 
 .skip-link:focus {
   top: 0.5rem;
-  color: #fff;
+  color: var(--surface);
 }
 
 .visually-hidden {
@@ -221,6 +241,70 @@ a:hover {
   color: var(--accent-strong);
 }
 
+/* The logo has dark letters: this makes them light and keeps the blue. */
+:root[data-theme="dark"] .site-header__brand img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* On narrow phones, keeps the name and the two controls on one line. */
+@media (max-width: 389px) {
+  .site-header__inner {
+    column-gap: 0.4rem;
+  }
+
+  .site-header__brand {
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .site-header__brand img {
+    width: auto;
+    height: 1.4rem;
+  }
+
+  .site-header__tools {
+    gap: 0.35rem;
+  }
+}
+
+/* Only the option to switch to the other mode is shown and read out. */
+:root[data-theme="dark"] .theme-toggle__to-dark,
+:root:not([data-theme="dark"]) .theme-toggle__to-light {
+  display: none;
+}
+
+@media (scripting: none) {
+  .theme-toggle {
+    display: none;
+  }
+}
+
 .lang-menu {
   position: relative;
 }
@@ -264,7 +348,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  box-shadow: 0 8px 20px rgb(70 60 40 / 16%);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--shadow) 16%, transparent);
 }
 
 .lang-menu__list a {
@@ -533,7 +617,7 @@ a:hover {
   padding: 0.14rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--chip);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1021,11 +1105,11 @@ a:hover {
 .about__photo {
   width: 7.5rem;
   height: 7.5rem;
-  border: 3px solid #ffffff;
+  border: 3px solid var(--raised);
   border-radius: 50%;
   box-shadow:
     0 0 0 1px var(--line),
-    0 4px 12px rgb(70 60 40 / 14%);
+    0 4px 12px color-mix(in srgb, var(--shadow) 14%, transparent);
   object-fit: cover;
 }
 
@@ -1092,7 +1176,7 @@ a:hover {
   border-color: var(--accent);
   box-shadow:
     0 0 0 1px var(--accent),
-    0 8px 18px rgb(70 60 40 / 14%);
+    0 8px 18px color-mix(in srgb, var(--shadow) 14%, transparent);
 }
 
 .chip:hover {
@@ -1118,6 +1202,7 @@ a:hover {
   .project__media img,
   .site-nav a,
   .skill-group,
+  .icon-btn,
   .timeline__item {
     transition:
       background-color 0.18s ease,
@@ -1130,7 +1215,7 @@ a:hover {
   @media (hover: hover) {
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 5px 12px rgb(70 60 40 / 18%);
+      box-shadow: 0 5px 12px color-mix(in srgb, var(--shadow) 18%, transparent);
     }
 
     .box:hover,
