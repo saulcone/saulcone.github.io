@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/400.css";
 import "../styles/global.css";
+import Sea from "../components/Sea.astro";
 import ThemeScript from "../components/ThemeScript.astro";
 import { getText, homePath, localized, plainName, profile } from "../lib/content.js";
 
@@ -83,5 +84,6 @@ const website = {
   </head>
   <body>
     <slot />
+    <Sea lang={lang} />
   </body>
 </html>

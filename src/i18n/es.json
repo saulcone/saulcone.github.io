@@ -8,6 +8,8 @@
     "skip": "Saltar al contenido",
     "nav": "Navegación principal",
     "language": "Idioma",
+    "pauseSea": "Pausar el mar animado",
+    "playSea": "Animar el mar",
     "toDark": "Cambiar a modo oscuro",
     "toLight": "Cambiar a modo claro",
     "newTab": "(se abre en una pestaña nueva)"

@@ -1138,6 +1138,53 @@ a:hover {
   font-size: 0.93rem;
 }
 
+/* Sea at both sides of the content. The same width is in Sea.astro. */
+.sea,
+.sea-toggle {
+  display: none;
+}
+
+@media screen and (min-width: 1360px) and (scripting: enabled) {
+  .sea {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    max-width: none;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  .sea-toggle:not([hidden]) {
+    position: fixed;
+    top: calc(var(--header-height) + 0.75rem);
+    right: 0.75rem;
+    z-index: 5;
+    display: inline-grid;
+    background: var(--surface);
+  }
+
+  .sea-toggle:hover {
+    background: var(--accent-soft);
+  }
+
+  /* Keeps the line above the footer out of the water. */
+  .site-footer {
+    width: var(--content);
+    margin-inline: auto;
+  }
+
+  .site-footer .container {
+    width: 100%;
+  }
+}
+
+.sea-toggle.is-paused .sea-toggle__pause,
+.sea-toggle:not(.is-paused) .sea-toggle__play {
+  display: none;
+}
+
 /* Footer */
 .site-footer {
   margin-top: var(--gap);

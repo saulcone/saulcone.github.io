@@ -1,0 +1,64 @@
+---
+// Decorative sea at both sides of the content, only where there is room for it (see global.css).
+import Icon from "./Icon.astro";
+import { getText } from "../lib/content.js";
+
+const { lang } = Astro.props;
+const text = getText(lang).a11y;
+---
+
+<canvas class="sea" aria-hidden="true" data-sea></canvas>
+<button class="icon-btn sea-toggle" type="button" data-sea-toggle hidden>
+  <span class="sea-toggle__pause">
+    <Icon name="pause" />
+    <span class="visually-hidden">{text.pauseSea}</span>
+  </span>
+  <span class="sea-toggle__play">
+    <Icon name="play" />
+    <span class="visually-hidden">{text.playSea}</span>
+  </span>
+</button>
+
+<script>
+  const canvas = document.querySelector("[data-sea]");
+  const button = document.querySelector("[data-sea-toggle]");
+  // Same width as in global.css. Narrower screens never download the drawing code.
+  const wide = matchMedia("(min-width: 1360px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let sea;
+
+  // Storage can be blocked by the browser; the button then works for the current page only.
+  let choice = null;
+  try {
+    choice = localStorage.getItem("sea");
+  } catch {}
+  const isPaused = () => (choice ? choice === "paused" : calm.matches);
+
+  const update = async () => {
+    if (!wide.matches) return sea?.pause();
+    if (!sea) {
+      const { createSea } = await import("../lib/sea.js");
+      sea ??= createSea(canvas);
+      button.hidden = false;
+    }
+    button.classList.toggle("is-paused", isPaused());
+    sea.refresh();
+    if (isPaused()) sea.pause();
+    else sea.play();
+  };
+
+  button.addEventListener("click", () => {
+    choice = isPaused() ? "playing" : "paused";
+    try {
+      localStorage.setItem("sea", choice);
+    } catch {}
+    update();
+  });
+  wide.addEventListener("change", update);
+  calm.addEventListener("change", update);
+  addEventListener("resize", () => wide.matches && sea?.refresh());
+  new MutationObserver(() => wide.matches && sea?.refresh()).observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
+  });
+  update();
+</script>
